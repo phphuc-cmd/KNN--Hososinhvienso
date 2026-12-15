@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Times New Roman', Times, serif;
+    --font-mono: 'Times New Roman', Times, serif;
+    --canvas-bg: #fbf8f1;
+    --surface-bg: #fffdf7;
+    --subtle-bg: #f3ede0;
+    --border-tone: #ddd5c3;
+    --ink-primary: #172b1f;
+    --ink-muted: #506356;
+  }
+
+  html.dark {
+    --canvas-bg: #0c1711;
+    --surface-bg: #13231a;
+    --subtle-bg: #1a2f23;
+    --border-tone: #284233;
+    --ink-primary: #f4efe1;
+    --ink-muted: #b0c2b5;
+  }
+
+  html,
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    line-height: 1.55;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  input,
+  select,
+  textarea,
+  button,
+  table,
+  th,
+  td,
+  p,
+  label,
+  dt,
+  dd,
+  li {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: 'Times New Roman', Times, serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Unify all standard body/control text sizes to 15px as requested */
+.text-xs,
+.text-sm,
+.text-\[11px\],
+.text-\[12px\] {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 37% 63%;
+}
+
+@media (max-width: 820px) {
+  .dossier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #172b1f !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+  }
+  .dossier-sheet {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .dossier-grid {
+    grid-template-columns: 37% 63% !important;
+  }
+}
+
+

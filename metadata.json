@@ -1,0 +1,6 @@
+{
+  "name": "FFL Profile · BDU",
+  "description": "Hệ thống Quản lý Hồ sơ số & Theo dõi Tiến độ Học tập Sinh viên Khoa Ngoại ngữ - Trường Đại học Bình Dương (sv.bdu.edu.vn).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
